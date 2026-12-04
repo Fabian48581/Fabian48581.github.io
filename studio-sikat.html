@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Sikat – Hair salon in Petaling Jaya</title>
+<meta name="description" content="Studio Sikat is a hair salon in Petaling Jaya for cuts, colour and treatments. Book your appointment on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#2E1A2F;
+    --mist:#EDE4EE;
+    --blush:#F2C6C2;
+    --white:#FFFFFF;
+    --muted:#6E5A70;
+    --line:#D6C7D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Jost",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--plum);background:var(--mist)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+  .wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+  .logo{font-family:"Bodoni Moda",serif;font-weight:700;font-size:1.4rem;text-decoration:none}
+  header nav{display:flex;gap:1.75rem;align-items:center}
+  header nav a{text-decoration:none;font-weight:500}
+  header nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+
+  .btn{display:inline-block;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;
+    padding:.8rem 1.5rem;border:2px solid var(--plum);background:var(--plum);color:var(--white);border-radius:0}
+  .btn:hover{background:#4a2c4c;border-color:#4a2c4c}
+  .btn-line{background:transparent;color:var(--plum)}
+  .btn-line:hover{background:var(--white);color:var(--plum)}
+  header .btn{padding:.5rem 1rem}
+
+  /* Hero: the name set huge, with comb teeth underneath */
+  .hero{padding:3rem 0 4.5rem}
+  .hero h1{
+    font-family:"Bodoni Moda",serif;font-weight:500;
+    font-size:clamp(4rem,15vw,12.5rem);line-height:.85;letter-spacing:-.04em;
+  }
+  .comb{
+    height:56px;margin:1.25rem 0 2rem;
+    background:
+      linear-gradient(var(--plum),var(--plum)) top/100% 14px no-repeat,
+      repeating-linear-gradient(90deg,var(--plum) 0 4px,transparent 4px 16px) top/100% 100% no-repeat;
+  }
+  .hero-row{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:end}
+  .hero-row p{max-width:30rem;font-size:1.25rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+
+  section{padding:4.5rem 0}
+  h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.25rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:.6rem}
+  .lead{color:var(--muted);max-width:34rem;margin-bottom:2.5rem}
+
+  /* Services */
+  #services{background:var(--white)}
+  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+  .menu h3{font-family:"Bodoni Moda",serif;font-weight:700;font-size:1.5rem;padding-bottom:.5rem;border-bottom:2px solid var(--plum);margin-bottom:.5rem}
+  .menu ul{list-style:none}
+  .menu li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .menu li span:last-child{font-weight:600;white-space:nowrap}
+  .menu small{display:block;color:var(--muted);font-size:.9rem}
+
+  /* Booking */
+  .booking{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
+  form{background:var(--white);padding:2rem;border:2px solid var(--plum)}
+  .field{margin-bottom:1.1rem}
+  label{display:block;font-weight:600;margin-bottom:.35rem}
+  select,input{width:100%;font:inherit;padding:.7rem .8rem;border:1.5px solid var(--muted);background:var(--white);color:var(--plum);border-radius:0}
+  select:focus,input:focus{outline:3px solid var(--blush);border-color:var(--plum)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .times{display:flex;flex-wrap:wrap;gap:.5rem}
+  .times input{position:absolute;opacity:0;width:1px;height:1px}
+  .times label{font-weight:500;margin:0;padding:.45rem .85rem;border:1.5px solid var(--muted);cursor:pointer}
+  .times input:checked+label{background:var(--plum);color:var(--white);border-color:var(--plum)}
+  .times input:focus-visible+label{outline:3px solid var(--blush);outline-offset:2px}
+  .error{color:#9B1C3A;font-weight:500;min-height:1.5rem;margin:.25rem 0 .75rem}
+  form .btn{width:100%}
+  .note{font-size:.95rem;color:var(--muted);margin-top:.9rem}
+  .booking-side p{margin-bottom:1rem}
+  .booking-side dl{margin-top:2rem}
+  .booking-side dt{font-weight:600}
+  .booking-side dd{color:var(--muted);margin-bottom:1rem}
+
+  /* Visit */
+  #visit{background:var(--plum);color:var(--white)}
+  #visit .lead{color:#D9C9DB}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .hours{width:100%;border-collapse:collapse}
+  .hours th,.hours td{padding:.6rem 0;border-bottom:1px solid #5a425c;text-align:left;font-weight:400}
+  .hours td{text-align:right;font-weight:600}
+  address{font-style:normal;font-size:1.2rem;margin-bottom:1.5rem}
+  #visit .btn-line{color:var(--white);border-color:var(--white)}
+  #visit .btn-line:hover{background:var(--white);color:var(--plum)}
+
+  footer{background:var(--plum);color:#BBA8BD;font-size:.95rem;border-top:1px solid #5a425c}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:1.5rem 0}
+
+  @media (max-width:860px){
+    .menu,.booking,.visit-grid{grid-template-columns:1fr}
+    header nav a:not(.btn){display:none}
+  }
+  @media (max-width:480px){ .two{grid-template-columns:1fr} form{padding:1.25rem} }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Studio Sikat</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" href="#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <h1 id="title">Studio Sikat</h1>
+      <div class="comb" aria-hidden="true"></div>
+      <div class="hero-row">
+        <p>A small hair salon in Petaling Jaya. Cuts, colour and treatments by stylists who listen first.</p>
+        <div class="actions">
+          <a class="btn" href="#book">Book an appointment</a>
+          <a class="btn btn-line" href="#services">See prices</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Services and prices</h2>
+      <p class="lead">Prices start from the amounts shown and depend on hair length. We'll confirm before we begin.</p>
+      <div class="menu">
+        <div>
+          <h3>Cut</h3>
+          <ul>
+            <li><span>Women's cut and blow-dry</span><span>RM 65</span></li>
+            <li><span>Men's cut</span><span>RM 35</span></li>
+            <li><span>Kids' cut<small>Under 12</small></span><span>RM 25</span></li>
+            <li><span>Fringe trim</span><span>RM 15</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Colour</h3>
+          <ul>
+            <li><span>Full colour</span><span>RM 180</span></li>
+            <li><span>Root touch-up</span><span>RM 120</span></li>
+            <li><span>Highlights<small>Half head</small></span><span>RM 220</span></li>
+            <li><span>Balayage</span><span>RM 380</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Treatments</h3>
+          <ul>
+            <li><span>Hair spa</span><span>RM 90</span></li>
+            <li><span>Keratin treatment</span><span>RM 350</span></li>
+            <li><span>Scalp treatment</span><span>RM 80</span></li>
+            <li><span>Wash and blow-dry</span><span>RM 40</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-title">
+    <div class="wrap booking">
+      <div class="booking-side">
+        <h2 id="book-title">Book an appointment</h2>
+        <p class="lead">Choose a service and a time. Your booking request opens in WhatsApp, ready to send.</p>
+        <dl>
+          <dt>Running late?</dt>
+          <dd>Message us. We'll hold your slot for 15 minutes.</dd>
+          <dt>Need to cancel?</dt>
+          <dd>Please let us know at least 4 hours before.</dd>
+        </dl>
+      </div>
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service" required>
+            <option value="">Choose a service</option>
+            <optgroup label="Cut">
+              <option>Women's cut and blow-dry</option><option>Men's cut</option><option>Kids' cut</option><option>Fringe trim</option>
+            </optgroup>
+            <optgroup label="Colour">
+              <option>Full colour</option><option>Root touch-up</option><option>Highlights</option><option>Balayage</option>
+            </optgroup>
+            <optgroup label="Treatments">
+              <option>Hair spa</option><option>Keratin treatment</option><option>Scalp treatment</option><option>Wash and blow-dry</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" required>
+          </div>
+        </div>
+        <fieldset class="field" style="border:0">
+          <legend style="font-weight:600;margin-bottom:.35rem">Preferred time</legend>
+          <div class="times">
+            <input type="radio" name="time" id="t1" value="10:00am"><label for="t1">10:00am</label>
+            <input type="radio" name="time" id="t2" value="12:00pm"><label for="t2">12:00pm</label>
+            <input type="radio" name="time" id="t3" value="2:00pm"><label for="t3">2:00pm</label>
+            <input type="radio" name="time" id="t4" value="4:00pm"><label for="t4">4:00pm</label>
+            <input type="radio" name="time" id="t5" value="6:00pm"><label for="t5">6:00pm</label>
+          </div>
+        </fieldset>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" type="submit">Send booking on WhatsApp</button>
+        <p class="note">We'll reply to confirm your appointment.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 id="visit-title">Opening hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Tuesday – Friday</th><td>10:00am – 8:00pm</td></tr>
+            <tr><th scope="row">Saturday – Sunday</th><td>10:00am – 6:00pm</td></tr>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <address>8, Jalan Kemuning<br>46000 Petaling Jaya, Selangor</address>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Petaling+Jaya" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Studio Sikat. A sample website for a fictional salon.</span>
+    <span>Designed and built by Htun Wai Yan Aung</span>
+  </div>
+</footer>
+
+<script>
+  const WHATSAPP = "601125493912";
+  const form = document.getElementById("booking-form");
+  const error = document.getElementById("error");
+  const dateInput = document.getElementById("date");
+  dateInput.min = new Date().toISOString().split("T")[0];
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const service = document.getElementById("service").value;
+    const name = document.getElementById("name").value.trim();
+    const date = dateInput.value;
+    const time = form.querySelector('input[name="time"]:checked');
+    const missing = [];
+    if (!service) missing.push("a service");
+    if (!name) missing.push("your name");
+    if (!date) missing.push("a date");
+    if (!time) missing.push("a time");
+    if (missing.length) {
+      error.textContent = "Please add " + (missing.length > 1 ? missing.slice(0, -1).join(", ") + " and " + missing.at(-1) : missing[0]) + ".";
+      return;
+    }
+    error.textContent = "";
+    const nice = new Date(date + "T00:00").toLocaleDateString("en-MY", { weekday: "long", day: "numeric", month: "long" });
+    const msg = `Hi Studio Sikat, I'd like to book:\n• Service: ${service}\n• Date: ${nice}\n• Time: ${time.value}\n• Name: ${name}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+</script>
+</body>
+</html>

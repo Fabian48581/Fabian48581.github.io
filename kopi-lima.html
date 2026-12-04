@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Lima – Kopitiam in Kuala Lumpur</title>
+<meta name="description" content="Kopi Lima is a neighbourhood kopitiam in Kuala Lumpur serving kopi, teh tarik, kaya toast and nasi lemak. Open daily from 7am.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tile:#2F6B4F;      /* kopitiam tile green */
+    --tile-dark:#1F4A36;
+    --mint:#DCEBDD;      /* painted wall */
+    --enamel:#FBFBF6;    /* enamel cup white */
+    --kopi:#4A2C1D;      /* kopi brown */
+    --kaya:#F2C14E;      /* kaya / condensed milk yellow */
+    --line:#B9D3BD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Karla",system-ui,sans-serif;
+    font-size:1.0625rem;
+    line-height:1.55;
+    color:var(--kopi);
+    background:var(--mint);
+  }
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--kaya);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+  /* Header */
+  header{background:var(--tile-dark);color:var(--enamel)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+  .brand{font-family:"Bagel Fat One",serif;font-size:1.5rem;text-decoration:none;color:var(--kaya)}
+  .nav ul{display:flex;gap:1.5rem;list-style:none;align-items:center}
+  .nav a{text-decoration:none;font-weight:500}
+  .nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;
+    padding:.75rem 1.25rem;border-radius:999px;border:2px solid var(--kopi);
+  }
+  .btn-wa{background:var(--kaya);color:var(--kopi);border-color:var(--kaya)}
+  .btn-wa:hover{background:#f5cd6b}
+  .btn-ghost{background:transparent;color:var(--kopi)}
+  .btn-ghost:hover{background:var(--enamel)}
+  .nav .btn{padding:.5rem 1rem}
+
+  /* Hero: the shop sign over a tiled wall */
+  .hero{padding:0 0 5rem}
+  .wall{
+    padding:4.5rem 1.25rem 3rem;
+    background:
+      repeating-linear-gradient(90deg,transparent 0 46px,var(--tile-dark) 46px 48px),
+      repeating-linear-gradient(0deg,transparent 0 46px,var(--tile-dark) 46px 48px),
+      var(--tile);
+  }
+  .sign-wrap{display:flex;justify-content:center}
+  .sign{
+    position:relative;
+    background:var(--tile-dark);
+    border:6px solid var(--kaya);
+    border-radius:14px;
+    padding:2rem 2.5rem 1.75rem;
+    text-align:center;
+    color:var(--enamel);
+    box-shadow:0 14px 0 -4px rgba(31,74,54,.35);
+    transform-origin:50% -60px;
+    animation:swing 1.6s ease-out both;
+    max-width:640px;
+  }
+  .sign::before,.sign::after{ /* hanging chains */
+    content:"";position:absolute;top:-62px;width:3px;height:56px;
+    background:repeating-linear-gradient(var(--kaya) 0 6px,transparent 6px 9px);
+  }
+  .sign::before{left:22%}
+  .sign::after{right:22%}
+  .sign h1{
+    font-family:"Bagel Fat One",serif;font-weight:400;
+    font-size:clamp(3.5rem,11vw,7rem);
+    line-height:.95;color:var(--kaya);
+    text-shadow:4px 4px 0 var(--kopi);
+  }
+  .sign p{margin-top:.75rem;font-size:1.125rem;letter-spacing:.02em}
+  @keyframes swing{
+    0%{transform:rotate(-6deg)}
+    35%{transform:rotate(4deg)}
+    60%{transform:rotate(-2deg)}
+    80%{transform:rotate(1deg)}
+    100%{transform:rotate(0)}
+  }
+  .hero-text{text-align:center;margin-top:3rem}
+  .hero-text p{max-width:34rem;margin:0 auto 1.5rem;font-size:1.2rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+
+  /* Sections */
+  section{padding:4.5rem 0}
+  h2{
+    font-family:"Bagel Fat One",serif;font-weight:400;
+    font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;color:var(--tile-dark);
+    margin-bottom:.5rem;
+  }
+  .lead{max-width:36rem;margin-bottom:2.25rem}
+
+  /* Menu board */
+  #menu{background:var(--enamel)}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+  .board h3{
+    font-size:1.25rem;font-weight:700;color:var(--tile);
+    border-bottom:3px solid var(--tile);padding-bottom:.35rem;margin-bottom:.75rem;
+  }
+  .items{list-style:none}
+  .items li{display:flex;align-items:baseline;gap:.5rem;padding:.55rem 0}
+  .items .name{font-weight:700}
+  .items .note{display:block;font-size:.925rem;opacity:.8;font-weight:400}
+  .items .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:1.5rem}
+  .items .price{font-weight:700;white-space:nowrap}
+
+  /* Hours + location */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .hours{width:100%;border-collapse:collapse;margin-top:1rem}
+  .hours th,.hours td{text-align:left;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .hours th{font-weight:500}
+  .hours td{text-align:right;font-weight:700}
+  .hours tr.closed td{color:#8a5a44}
+  address{font-style:normal;margin:1rem 0 1.5rem;font-size:1.125rem}
+  .map{
+    width:100%;aspect-ratio:4/3;border:4px solid var(--tile-dark);border-radius:10px;background:var(--mint);overflow:hidden;
+  }
+  .map svg{width:100%;height:100%;display:block}
+  .directions{margin-top:1rem}
+
+  /* Order strip */
+  .order{background:var(--tile);color:var(--enamel);text-align:center}
+  .order h2{color:var(--kaya)}
+  .order p{max-width:32rem;margin:0 auto 1.5rem}
+
+  footer{background:var(--tile-dark);color:var(--mint);padding:1.5rem 0;font-size:.95rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+
+  @media (max-width:760px){
+    .nav ul li:not(:last-child){display:none}
+    .visit{grid-template-columns:1fr}
+    .sign{padding:1.5rem 1.25rem}
+    .wall{padding-top:4rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sign{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top">Kopi Lima</a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#visit">Hours &amp; location</a></li>
+      <li><a class="btn btn-wa" href="https://wa.me/601125493912?text=Hi%20Kopi%20Lima%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <div class="wall">
+      <div class="sign-wrap">
+        <div class="sign">
+          <h1 id="title">Kopi Lima</h1>
+          <p>Kopitiam · Kuala Lumpur · Since 1987</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hero-text">
+        <p>Thick kopi, charcoal-toasted kaya bread and nasi lemak wrapped in banana leaf. Pull up a stool at our marble tables.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+          <a class="btn btn-wa" href="https://wa.me/601125493912?text=Hi%20Kopi%20Lima%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 id="menu-title">On the board today</h2>
+      <p class="lead">Prices in Ringgit. Ask for kurang manis if you like it less sweet.</p>
+      <div class="board">
+        <div>
+          <h3>Drinks</h3>
+          <ul class="items">
+            <li><span class="name">Kopi</span><span class="dots"></span><span class="price">RM 2.50</span></li>
+            <li><span class="name">Kopi-O<span class="note">Black, with sugar</span></span><span class="dots"></span><span class="price">RM 2.20</span></li>
+            <li><span class="name">Kopi Peng<span class="note">Iced, with condensed milk</span></span><span class="dots"></span><span class="price">RM 3.00</span></li>
+            <li><span class="name">Teh Tarik</span><span class="dots"></span><span class="price">RM 2.80</span></li>
+            <li><span class="name">Milo Dinosaur</span><span class="dots"></span><span class="price">RM 5.50</span></li>
+            <li><span class="name">Barli Ais</span><span class="dots"></span><span class="price">RM 2.50</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Food</h3>
+          <ul class="items">
+            <li><span class="name">Kaya butter toast</span><span class="dots"></span><span class="price">RM 3.50</span></li>
+            <li><span class="name">Half-boiled eggs<span class="note">Two eggs, soy sauce and pepper</span></span><span class="dots"></span><span class="price">RM 3.00</span></li>
+            <li><span class="name">Roti bakar set<span class="note">Toast, two eggs and a hot drink</span></span><span class="dots"></span><span class="price">RM 7.90</span></li>
+            <li><span class="name">Nasi lemak ayam goreng</span><span class="dots"></span><span class="price">RM 9.90</span></li>
+            <li><span class="name">Mee rebus</span><span class="dots"></span><span class="price">RM 7.50</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit">
+      <div>
+        <h2 id="visit-title">Opening hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday – Friday</th><td>7:00am – 4:00pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>7:00am – 3:00pm</td></tr>
+            <tr class="closed"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <address>12, Jalan Damai<br>50000 Kuala Lumpur</address>
+        <div class="map" role="img" aria-label="Map showing Kopi Lima on Jalan Damai, Kuala Lumpur">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="300" fill="#DCEBDD"/>
+            <rect x="250" y="20" width="120" height="90" rx="10" fill="#B9D3BD"/>
+            <rect x="30" y="190" width="110" height="80" rx="10" fill="#B9D3BD"/>
+            <path d="M-10 140 C120 120 260 170 410 130" stroke="#FBFBF6" stroke-width="22" fill="none"/>
+            <path d="M170 -10 L210 310" stroke="#FBFBF6" stroke-width="16" fill="none"/>
+            <path d="M-10 60 L410 90" stroke="#FBFBF6" stroke-width="10" fill="none"/>
+            <path d="M290 140 L330 310" stroke="#FBFBF6" stroke-width="10" fill="none"/>
+            <text x="22" y="125" font-family="Karla, sans-serif" font-size="13" font-weight="700" fill="#4A2C1D">Jalan Damai</text>
+            <g transform="translate(196 138)">
+              <path d="M0 -44 C-18 -44 -28 -31 -28 -18 C-28 2 0 14 0 14 C0 14 28 2 28 -18 C28 -31 18 -44 0 -44 Z" fill="#2F6B4F" stroke="#F2C14E" stroke-width="4"/>
+              <circle cx="0" cy="-19" r="8" fill="#F2C14E"/>
+            </g>
+          </svg>
+        </div>
+        <a class="btn btn-ghost directions" href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <h2 id="order-title">Ordering for the office?</h2>
+      <p>Send us your order on WhatsApp before 10am and we'll have it packed and ready for pickup at lunch.</p>
+      <a class="btn btn-wa" href="https://wa.me/601125493912?text=Hi%20Kopi%20Lima%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Kopi Lima. A sample website for a fictional café.</span>
+    <span>Designed and built by Htun Wai Yan Aung</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerdas Tuition Centre – Small classes in Shah Alam</title>
+<meta name="description" content="Cerdas Tuition Centre in Shah Alam offers small-group classes for Year 1 to Form 5. Book a free trial class on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F3C88;      /* ballpoint blue */
+    --text:#16213E;
+    --paper:#FFFFFF;
+    --rule:#D3E2F5;     /* exercise book lines */
+    --margin:#E5484D;   /* red margin line */
+    --pencil:#FFCB2E;   /* pencil yellow */
+    --sky:#EEF4FC;
+    --muted:#4D5878;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Lexend",system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--paper)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--pencil);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+
+  header{border-bottom:2px solid var(--text)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
+  .logo{font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+  header nav{display:flex;gap:1.6rem;align-items:center}
+  header nav a{text-decoration:none;font-weight:500}
+  header nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+
+  .btn{display:inline-block;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;
+    padding:.75rem 1.3rem;border-radius:8px;border:2px solid var(--text);background:var(--pencil);color:var(--text);
+    box-shadow:3px 3px 0 var(--text)}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--text)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--text)}
+  .btn-white{background:var(--paper)}
+  header .btn{padding:.5rem .95rem}
+
+  /* Hero: an exercise book page */
+  .page{
+    position:relative;
+    background:
+      linear-gradient(90deg,transparent 0 calc(var(--m) - 1px),var(--margin) calc(var(--m) - 1px) calc(var(--m) + 1px),transparent calc(var(--m) + 1px)),
+      repeating-linear-gradient(180deg,transparent 0 39px,var(--rule) 39px 40px);
+    --m:clamp(48px,12vw,150px);
+    padding:3.5rem 0 4.5rem;
+  }
+  .page-inner{padding-left:calc(var(--m) + 2rem);padding-right:1.25rem;max-width:1100px;margin-inline:auto;position:relative}
+  .note-margin{
+    position:absolute;left:0;top:.6rem;width:calc(var(--m) - .75rem);text-align:right;
+    font-family:"Caveat",cursive;font-weight:700;font-size:1.35rem;line-height:1.1;color:var(--margin);transform:rotate(-4deg);
+  }
+  .hero h1{font-weight:800;font-size:clamp(2.6rem,7vw,5.25rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);max-width:14ch}
+  .hero p{font-size:1.2rem;max-width:34rem;margin:1.25rem 0 2rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.9rem}
+
+  section{padding:4.5rem 0}
+  h2{font-weight:800;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin-bottom:.6rem}
+  .lead{color:var(--muted);max-width:36rem;margin-bottom:2rem}
+
+  /* Why */
+  .why{background:var(--sky);border-block:2px solid var(--text)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .why h3{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+  .why .big{font-weight:800;font-size:2.6rem;color:var(--ink);line-height:1}
+  .why p{color:var(--muted)}
+
+  /* Timetable */
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+  .filters button{font:inherit;font-weight:500;padding:.45rem 1rem;border-radius:999px;border:2px solid var(--text);background:var(--paper);cursor:pointer;color:var(--text)}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .table-wrap{overflow-x:auto;border:2px solid var(--text);border-radius:10px}
+  table{width:100%;border-collapse:collapse;min-width:620px}
+  th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--rule)}
+  thead th{background:var(--sky);font-weight:600;border-bottom:2px solid var(--text)}
+  tbody tr:last-child td{border-bottom:0}
+  td.fee{font-weight:700;white-space:nowrap}
+  .level{display:inline-block;font-size:.85rem;font-weight:600;padding:.1rem .55rem;border-radius:6px}
+  .level.p{background:#FFF1C2}
+  .level.s{background:#DCE7FA}
+  .small{font-size:.95rem;color:var(--muted);margin-top:1rem}
+
+  /* Trial form */
+  .trial{background:var(--ink);color:var(--paper)}
+  .trial h2{color:var(--paper)}
+  .trial .lead{color:#C9D6F2}
+  .trial-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+  .trial ul{list-style:none;margin-top:1rem}
+  .trial li{padding:.35rem 0 .35rem 1.8rem;position:relative}
+  .trial li::before{content:"✓";position:absolute;left:0;color:var(--pencil);font-weight:800}
+  form{background:var(--paper);color:var(--text);border-radius:12px;padding:2rem;border:2px solid var(--text);box-shadow:6px 6px 0 var(--pencil)}
+  .field{margin-bottom:1.1rem}
+  label{display:block;font-weight:600;margin-bottom:.3rem}
+  input,select{width:100%;font:inherit;padding:.65rem .8rem;border:2px solid #9AA6C4;border-radius:8px;background:var(--paper);color:var(--text)}
+  input:focus,select:focus{outline:3px solid var(--pencil);border-color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .error{color:#B42318;font-weight:500;min-height:1.5rem;margin-bottom:.5rem}
+  form .btn{width:100%}
+
+  /* Visit */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  address{font-style:normal;font-size:1.15rem;margin:.5rem 0 1.5rem}
+  .hours{width:100%;border-collapse:collapse;min-width:0}
+  .hours th,.hours td{padding:.55rem 0;border-bottom:1px solid var(--rule);font-weight:400}
+  .hours td{text-align:right;font-weight:600}
+
+  footer{border-top:2px solid var(--text);font-size:.95rem;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:1.5rem 0}
+
+  @media (max-width:860px){
+    .why-grid,.trial-grid,.visit{grid-template-columns:1fr}
+    header nav a:not(.btn){display:none}
+    .note-margin{display:none}
+    .page{--m:28px}
+    .page-inner{padding-left:calc(var(--m) + 1.25rem)}
+  }
+  @media (max-width:480px){.two{grid-template-columns:1fr} form{padding:1.25rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Cerdas Tuition</a>
+    <nav aria-label="Main">
+      <a href="#timetable">Timetable</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" href="#trial">Free trial class</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page hero" aria-labelledby="title">
+    <div class="page-inner">
+      <p class="note-margin" aria-hidden="true">Year 1 to Form 5</p>
+      <h1 id="title">Small classes. Steady grades.</h1>
+      <p>Tuition in Shah Alam for primary and secondary students, with no more than 8 students in a class, so every child gets noticed.</p>
+      <div class="actions">
+        <a class="btn" href="#trial">Book a free trial class</a>
+        <a class="btn btn-white" href="#timetable">See the timetable</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title" style="margin-bottom:2rem">How we teach</h2>
+      <div class="why-grid">
+        <div><p class="big">8</p><h3>Students per class, at most</h3><p>Teachers can check every child's work during the lesson.</p></div>
+        <div><p class="big">1×</p><h3>Progress report every month</h3><p>Sent to parents on WhatsApp, with what to practise at home.</p></div>
+        <div><p class="big">0</p><h3>Cost for your first class</h3><p>Try a lesson before you pay for a month.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timetable" aria-labelledby="tt-title">
+    <div class="wrap">
+      <h2 id="tt-title">Timetable and fees</h2>
+      <p class="lead">Fees are per subject, per month, for four lessons.</p>
+      <div class="filters" role="group" aria-label="Filter classes by level">
+        <button type="button" data-filter="all" aria-pressed="true">All classes</button>
+        <button type="button" data-filter="p" aria-pressed="false">Primary</button>
+        <button type="button" data-filter="s" aria-pressed="false">Secondary</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Level</th><th scope="col">Subject</th><th scope="col">Day and time</th><th scope="col">Fee</th></tr></thead>
+          <tbody id="classes">
+            <tr data-level="p"><td><span class="level p">Year 1–3</span></td><td>English and Bahasa Melayu</td><td>Saturday, 9:00 – 10:30am</td><td class="fee">RM 90</td></tr>
+            <tr data-level="p"><td><span class="level p">Year 1–3</span></td><td>Mathematics</td><td>Saturday, 11:00am – 12:30pm</td><td class="fee">RM 90</td></tr>
+            <tr data-level="p"><td><span class="level p">Year 4–6</span></td><td>Mathematics</td><td>Tuesday, 3:00 – 4:30pm</td><td class="fee">RM 110</td></tr>
+            <tr data-level="p"><td><span class="level p">Year 4–6</span></td><td>Science</td><td>Thursday, 3:00 – 4:30pm</td><td class="fee">RM 110</td></tr>
+            <tr data-level="s"><td><span class="level s">Form 1–3</span></td><td>Mathematics</td><td>Monday, 5:00 – 6:30pm</td><td class="fee">RM 130</td></tr>
+            <tr data-level="s"><td><span class="level s">Form 1–3</span></td><td>English</td><td>Wednesday, 5:00 – 6:30pm</td><td class="fee">RM 130</td></tr>
+            <tr data-level="s"><td><span class="level s">Form 4–5</span></td><td>Additional Mathematics</td><td>Tuesday, 8:00 – 10:00pm</td><td class="fee">RM 160</td></tr>
+            <tr data-level="s"><td><span class="level s">Form 4–5</span></td><td>Physics</td><td>Thursday, 8:00 – 10:00pm</td><td class="fee">RM 160</td></tr>
+            <tr data-level="s"><td><span class="level s">Form 4–5</span></td><td>Chemistry</td><td>Saturday, 2:00 – 4:00pm</td><td class="fee">RM 160</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Siblings get 10% off the second child's fees.</p>
+    </div>
+  </section>
+
+  <section id="trial" class="trial" aria-labelledby="trial-title">
+    <div class="wrap trial-grid">
+      <div>
+        <h2 id="trial-title">Book a free trial class</h2>
+        <p class="lead">Fill in the form and your request opens in WhatsApp, ready to send. We'll reply with the next available class.</p>
+        <ul>
+          <li>Your child joins a real lesson</li>
+          <li>You get feedback from the teacher afterwards</li>
+          <li>No payment needed to try</li>
+        </ul>
+      </div>
+      <form id="trial-form" novalidate>
+        <div class="two">
+          <div class="field"><label for="parent">Parent's name</label><input id="parent" autocomplete="name"></div>
+          <div class="field"><label for="child">Child's name</label><input id="child"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="level">Level</label>
+            <select id="level">
+              <option value="">Choose a level</option>
+              <option>Year 1–3</option><option>Year 4–6</option><option>Form 1–3</option><option>Form 4–5</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">Choose a subject</option>
+              <option>Mathematics</option><option>Additional Mathematics</option><option>English</option><option>Bahasa Melayu</option><option>Science</option><option>Physics</option><option>Chemistry</option>
+            </select>
+          </div>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" type="submit">Send request on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit">
+      <div>
+        <h2 id="visit-title">Find us</h2>
+        <address>2nd floor, 14 Jalan Cempaka<br>Seksyen 7, 40000 Shah Alam, Selangor</address>
+        <a class="btn btn-white" href="https://www.google.com/maps/search/?api=1&query=Seksyen+7+Shah+Alam" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div>
+        <h2>Office hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday – Friday</th><td>2:00pm – 10:00pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>9:00am – 5:00pm</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Cerdas Tuition Centre. A sample website for a fictional tuition centre.</span>
+    <span>Designed and built by Htun Wai Yan Aung</span>
+  </div>
+</footer>
+
+<script>
+  const WHATSAPP = "601125493912";
+
+  // Timetable filter
+  const buttons = document.querySelectorAll(".filters button");
+  const rows = document.querySelectorAll("#classes tr");
+  buttons.forEach(btn => btn.addEventListener("click", () => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    const f = btn.dataset.filter;
+    rows.forEach(r => { r.hidden = !(f === "all" || r.dataset.level === f); });
+  }));
+
+  // Trial form
+  const form = document.getElementById("trial-form");
+  const error = document.getElementById("error");
+  const list = items => items.length > 1 ? items.slice(0, -1).join(", ") + " and " + items.at(-1) : items[0];
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const missing = [];
+    if (!v("parent")) missing.push("your name");
+    if (!v("child")) missing.push("your child's name");
+    if (!v("level")) missing.push("a level");
+    if (!v("subject")) missing.push("a subject");
+    if (missing.length) { error.textContent = "Please add " + list(missing) + "."; return; }
+    error.textContent = "";
+    const msg = `Hi Cerdas Tuition, I'd like to book a free trial class.\n• Parent: ${v("parent")}\n• Child: ${v("child")}\n• Level: ${v("level")}\n• Subject: ${v("subject")}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
